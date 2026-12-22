@@ -1,0 +1,39 @@
+{
+    "query": "Соколов",
+    "took_ms": 1027.73,
+    "message": null,
+    "engine": "postgres",
+    "total": 2,
+    "results": [
+        {
+            "id": 1,
+            "lesson_id": 1,
+            "student_id": 1,
+            "group_id": 1,
+            "student_name": "Андрей Соколов",
+            "note": "",
+            "status": "present",
+            "group_code": "ИТД-31",
+            "discipline_id": 1,
+            "discipline_name": "Базы данных",
+            "lesson_date": "2026-09-07",
+            "score": null,
+            "highlight": {}
+        },
+        {
+            "id": 3,
+            "lesson_id": 2,
+            "student_id": 1,
+            "group_id": 1,
+            "student_name": "Андрей Соколов",
+            "note": "",
+            "status": "absent",
+            "group_code": "ИТД-31",
+            "discipline_id": 2,
+            "discipline_name": "Веб-разработка",
+            "lesson_date": "2026-09-07",
+            "score": null,
+            "highlight": {}
+        }
+    ]
+}

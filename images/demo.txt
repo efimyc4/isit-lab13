@@ -1,0 +1,270 @@
+Поиск и подсветка
+{
+    "query": "данные",
+    "took_ms": 4.57,
+    "message": null,
+    "engine": "opensearch",
+    "total": 4,
+    "took": 2,
+    "results": [
+        {
+            "id": 1,
+            "lesson_id": 1,
+            "student_id": 1,
+            "group_id": 1,
+            "student_name": "Андрей Соколов",
+            "note": "",
+            "status": "present",
+            "group_code": "ИТД-31",
+            "discipline_id": 1,
+            "discipline_name": "Базы данных",
+            "lesson_date": "2026-09-07",
+            "score": 0.884,
+            "highlight": {
+                "discipline_name": "Базы <mark>данных<\/mark>"
+            }
+        },
+        {
+            "id": 2,
+            "lesson_id": 1,
+            "student_id": 2,
+            "group_id": 1,
+            "student_name": "Ирина Белова",
+            "note": "Опоздание на 5 минут",
+            "status": "late",
+            "group_code": "ИТД-31",
+            "discipline_id": 1,
+            "discipline_name": "Базы данных",
+            "lesson_date": "2026-09-07",
+            "score": 0.884,
+            "highlight": {
+                "discipline_name": "Базы <mark>данных<\/mark>"
+            }
+        },
+        {
+            "id": 4,
+            "lesson_id": 3,
+            "student_id": 3,
+            "group_id": 2,
+            "student_name": "Мария Орлова",
+            "note": "",
+            "status": "present",
+            "group_code": "ПИ-31",
+            "discipline_id": 1,
+            "discipline_name": "Базы данных",
+            "lesson_date": "2026-09-08",
+            "score": 0.884,
+            "highlight": {
+                "discipline_name": "Базы <mark>данных<\/mark>"
+            }
+        },
+        {
+            "id": 5,
+            "lesson_id": 3,
+            "student_id": 4,
+            "group_id": 2,
+            "student_name": "Павел Волков",
+            "note": "Есть справка",
+            "status": "excused",
+            "group_code": "ПИ-31",
+            "discipline_id": 1,
+            "discipline_name": "Базы данных",
+            "lesson_date": "2026-09-08",
+            "score": 0.884,
+            "highlight": {
+                "discipline_name": "Базы <mark>данных<\/mark>"
+            }
+        }
+    ]
+}
+Воркер остановлен: индекс ещё не обновлён
+{
+    "query": "Контрольная",
+    "took_ms": 8.33,
+    "message": "Ничего не найдено. Попробуйте другие слова или уберите фильтры.",
+    "engine": "opensearch",
+    "total": 0,
+    "took": 6,
+    "results": []
+}
+[19:07:27] воркер запущен (очередь default). Остановить: Ctrl+C
+[19:07:27] #049b6334d8ca38fe search_index: начал (попытка 1)
+[19:07:28] #049b6334d8ca38fe search_index: готово за 0.70 с
+[19:07:29] воркер остановлен (выполнено задач: 1)
+После воркера
+{
+    "query": "Контрольная",
+    "took_ms": 13.66,
+    "message": null,
+    "engine": "opensearch",
+    "total": 1,
+    "took": 11,
+    "results": [
+        {
+            "id": 1,
+            "lesson_id": 1,
+            "student_id": 1,
+            "group_id": 1,
+            "student_name": "Андрей Соколов",
+            "note": "Контрольная синхронизация",
+            "status": "present",
+            "group_code": "ИТД-31",
+            "discipline_id": 1,
+            "discipline_name": "Базы данных",
+            "lesson_date": "2026-09-07",
+            "score": 0.981,
+            "highlight": {
+                "note": "<mark>Контрольная<\/mark> синхронизация"
+            }
+        }
+    ]
+}
+Принудительный запасной режим
+{
+    "query": "Соколов",
+    "took_ms": 2.91,
+    "message": null,
+    "engine": "postgres",
+    "total": 2,
+    "results": [
+        {
+            "id": 1,
+            "lesson_id": 1,
+            "student_id": 1,
+            "group_id": 1,
+            "student_name": "Андрей Соколов",
+            "note": "Контрольная синхронизация",
+            "status": "present",
+            "group_code": "ИТД-31",
+            "discipline_id": 1,
+            "discipline_name": "Базы данных",
+            "lesson_date": "2026-09-07",
+            "score": null,
+            "highlight": []
+        },
+        {
+            "id": 3,
+            "lesson_id": 2,
+            "student_id": 1,
+            "group_id": 1,
+            "student_name": "Андрей Соколов",
+            "note": "",
+            "status": "absent",
+            "group_code": "ИТД-31",
+            "discipline_id": 2,
+            "discipline_name": "Веб-разработка",
+            "lesson_date": "2026-09-07",
+            "score": null,
+            "highlight": []
+        }
+    ]
+}
+Домашняя аналитика
+[
+    {
+        "query": "Контрольная",
+        "searches": 2,
+        "empty_results": 1
+    },
+    {
+        "query": "Соколов",
+        "searches": 1,
+        "empty_results": 0
+    },
+    {
+        "query": "данные",
+        "searches": 1,
+        "empty_results": 0
+    }
+]
+Домашняя аналитика
+[
+    {
+        "query": "Контрольная",
+        "empty_results": 1
+    }
+]
+Mapping
+{
+    "attendance_efim_v1797361647001": {
+        "mappings": {
+            "properties": {
+                "discipline_id": {
+                    "type": "integer"
+                },
+                "discipline_name": {
+                    "type": "text",
+                    "analyzer": "russian"
+                },
+                "group_code": {
+                    "type": "keyword"
+                },
+                "group_id": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "lesson_date": {
+                    "type": "date",
+                    "format": "yyyy-MM-dd"
+                },
+                "lesson_id": {
+                    "type": "integer"
+                },
+                "marked_at": {
+                    "type": "date"
+                },
+                "note": {
+                    "type": "text",
+                    "analyzer": "russian"
+                },
+                "status": {
+                    "type": "keyword"
+                },
+                "student_id": {
+                    "type": "integer"
+                },
+                "student_name": {
+                    "type": "text",
+                    "fields": {
+                        "raw": {
+                            "type": "keyword",
+                            "ignore_above": 256
+                        }
+                    },
+                    "analyzer": "russian"
+                },
+                "teacher_id": {
+                    "type": "integer"
+                }
+            }
+        }
+    }
+}
+Анализатор russian
+{
+    "tokens": [
+        {
+            "token": "форм",
+            "start_offset": 0,
+            "end_offset": 5,
+            "type": "<ALPHANUM>",
+            "position": 0
+        },
+        {
+            "token": "форм",
+            "start_offset": 6,
+            "end_offset": 11,
+            "type": "<ALPHANUM>",
+            "position": 1
+        },
+        {
+            "token": "форм",
+            "start_offset": 12,
+            "end_offset": 17,
+            "type": "<ALPHANUM>",
+            "position": 2
+        }
+    ]
+}
